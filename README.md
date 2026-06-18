@@ -1,34 +1,69 @@
 [![progress-banner](https://backend.codecrafters.io/progress/shell/5a8d1f4f-ea9e-41fb-a59b-dd95a4eed81d)](https://app.codecrafters.io/users/ankit25bcs10610?r=2qF)
 
-This is a starting point for Java solutions to the
-["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
+# CodeCrafters Shell — Java Solution
 
-In this challenge, you'll build your own POSIX compliant shell that's capable of
-interpreting shell commands, running external programs and builtin commands like
-cd, pwd, echo and more. Along the way, you'll learn about shell command parsing,
-REPLs, builtin commands, and more.
+This repository contains a Java implementation for the "Build Your Own Shell" challenge on CodeCrafters. The program is a minimal POSIX-style shell designed to parse and execute commands, support common builtins, redirection, pipelines, and basic job control.
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+## Features
 
-# Passing the first stage
+- Interactive prompt with proper PTY echoing
+- Builtin commands: `echo`, `type`, `pwd`, `cd`, `jobs`, `exit`
+- Support for command parsing with quoting and escaping
+- Output and error redirection (`>`, `>>`, `2>`, `2>>`)
+- Pipelines (`|`) and mixed builtin/external pipelines
+- Background job execution with job listing
 
-The entry point for your `shell` implementation is in `src/main/java/Main.java`.
-Study and uncomment the relevant code, then run the command below to execute the
-tests on our servers:
+## Prerequisites
+
+- Java (JDK 17 or later recommended)
+- Maven (for packaging locally and for CodeCrafters remote build)
+
+## Build (local)
+
+Build a runnable JAR locally with Maven:
+
+```sh
+./your_program.sh
+```
+
+This script compiles and packages the project into `/tmp/codecrafters-build-shell-java/codecrafters-shell.jar`.
+
+## Run (local)
+
+Run the packaged jar directly:
+
+```sh
+java --enable-native-access=ALL-UNNAMED --enable-preview -jar /tmp/codecrafters-build-shell-java/codecrafters-shell.jar
+```
+
+Or run the compiled classes for quick iteration:
+
+```sh
+javac -d /tmp/codecrafters-test src/main/java/Main.java
+java -cp /tmp/codecrafters-test Main
+```
+
+## Project Layout
+
+- `src/main/java/Main.java` — Program entry point and shell implementation
+- `.codecrafters/compile.sh` — Remote compile script used by CodeCrafters
+- `.codecrafters/run.sh` — Remote run script used by CodeCrafters
+- `your_program.sh` — Local helper script to compile & run the project
+
+## Submitting to CodeCrafters
+
+Once you're satisfied with your implementation, submit the solution for evaluation:
 
 ```sh
 codecrafters submit
 ```
 
-Time to move on to the next stage!
+Test output will be streamed to your terminal by the platform.
 
-# Stage 2 & beyond
+## Contributing
 
-Note: This section is for stages 2 and beyond.
+This repository is intended as a challenge workspace. If you want to experiment, please keep changes isolated to your fork and test locally before submitting.
 
-1. Ensure you have `mvn` installed locally
-1. Run `./your_program.sh` to run your program, which is implemented in
-   `src/main/java/Main.java`.
-1. Run `codecrafters submit` to submit your solution to CodeCrafters. Test
-   output will be streamed to your terminal.
+## License
+
+This project contains practice code for educational use. See the original CodeCrafters challenge terms for usage details.
