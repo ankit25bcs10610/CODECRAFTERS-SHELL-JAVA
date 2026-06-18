@@ -67,3 +67,53 @@ This repository is intended as a challenge workspace. If you want to experiment,
 ## License
 
 This project contains practice code for educational use. See the original CodeCrafters challenge terms for usage details.
+
+---
+
+## Usage Examples
+
+Run the shell and interact with it like a normal terminal. Example session (user input follows the prompt):
+
+```sh
+$ echo hello world
+hello world
+$ invalid_command
+invalid_command: command not found
+$ ls | wc -l
+42
+$ exit
+```
+
+Notes:
+- Pipelines combine builtins and external commands where supported.
+- Redirections `>`, `>>`, `2>` and `2>>` behave like typical POSIX shells.
+
+## Design Notes
+
+- Input handling: the shell reads input character-by-character and echoes each character to ensure correct behavior when running under PTYs and automated test harnesses.
+- Parsing: supports single/double quoting and backslash escaping. The parser recognizes pipeline and redirection tokens and preserves quoted whitespace.
+- Builtins: implemented in-process to allow piping between builtins and external commands.
+- Job control: background jobs are tracked in-memory and reported via `jobs`.
+
+## Testing
+
+Local sanity checks use the included run script and manual PTY testing. To quickly validate prompt/echo behavior you can run:
+
+```sh
+javac -d /tmp/codecrafters-test src/main/java/Main.java
+python3 - <<'PY'
+import os, pty, subprocess, select, time
+master, slave = pty.openpty()
+p = subprocess.Popen(['java','-cp','/tmp/codecrafters-test','Main'], stdin=slave, stdout=slave, stderr=slave)
+os.close(slave)
+os.write(master, b'echo \n')
+time.sleep(0.1)
+out = os.read(master, 4096)
+print(out.decode('utf-8', 'replace'))
+PY
+```
+
+## Contact
+
+If you have questions or want feedback on your solution, open an issue or contact the author via the CodeCrafters profile.
+
