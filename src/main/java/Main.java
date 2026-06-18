@@ -2,7 +2,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.PipedInputStream;
 import java.io.PipedOutputStream;
@@ -10,6 +9,7 @@ import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 import java.util.Set;
 
 public class Main {
@@ -498,7 +498,7 @@ public class Main {
     }
 
     public static void main(String[] args) throws Exception {
-        InputStreamReader isr = new InputStreamReader(System.in);
+        Scanner sc = new Scanner(System.in);
 
         Set<String> builtins = Set.of(
                 "exit",
@@ -522,28 +522,7 @@ public class Main {
             System.out.print("$ ");
             System.out.flush();
 
-            // Read input character by character, echoing each character
-            StringBuilder cmdBuilder = new StringBuilder();
-            while (true) {
-                int charCode = isr.read();
-                if (charCode == -1) {
-                    // End of input
-                    break;
-                }
-                char ch = (char) charCode;
-                System.out.print(ch);
-                System.out.flush();
-                if (ch == '\n') {
-                    break;
-                }
-                cmdBuilder.append(ch);
-            }
-            
-            String cmd = cmdBuilder.toString().trim();
-            
-            if (cmdBuilder.length() == 0) {
-                continue;
-            }
+            String cmd = sc.nextLine();
 
             List<String> parts = parseCommand(cmd);
 
@@ -807,6 +786,6 @@ public class Main {
             }
         }
 
-        isr.close();
+        sc.close();
     }
 }
