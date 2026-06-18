@@ -499,7 +499,6 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
         InputStreamReader isr = new InputStreamReader(System.in);
-        java.io.BufferedReader br = new java.io.BufferedReader(isr);
 
         Set<String> builtins = Set.of(
                 "exit",
@@ -523,10 +522,27 @@ public class Main {
             System.out.print("$ ");
             System.out.flush();
 
-            String cmd = br.readLine();
+            // Read input character by character, echoing each character
+            StringBuilder cmdBuilder = new StringBuilder();
+            while (true) {
+                int charCode = isr.read();
+                if (charCode == -1) {
+                    // End of input
+                    break;
+                }
+                char ch = (char) charCode;
+                System.out.print(ch);
+                System.out.flush();
+                if (ch == '\n') {
+                    break;
+                }
+                cmdBuilder.append(ch);
+            }
             
-            if (cmd == null) {
-                break;
+            String cmd = cmdBuilder.toString().trim();
+            
+            if (cmdBuilder.length() == 0) {
+                continue;
             }
 
             List<String> parts = parseCommand(cmd);
@@ -791,6 +807,6 @@ public class Main {
             }
         }
 
-        br.close();
+        isr.close();
     }
 }
