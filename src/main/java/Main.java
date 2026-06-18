@@ -2,6 +2,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.PipedInputStream;
 import java.io.PipedOutputStream;
@@ -9,7 +10,6 @@ import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 import java.util.Set;
 
 public class Main {
@@ -498,7 +498,8 @@ public class Main {
     }
 
     public static void main(String[] args) throws Exception {
-        Scanner sc = new Scanner(System.in);
+        InputStreamReader isr = new InputStreamReader(System.in);
+        java.io.BufferedReader br = new java.io.BufferedReader(isr);
 
         Set<String> builtins = Set.of(
                 "exit",
@@ -522,7 +523,11 @@ public class Main {
             System.out.print("$ ");
             System.out.flush();
 
-            String cmd = sc.nextLine();
+            String cmd = br.readLine();
+            
+            if (cmd == null) {
+                break;
+            }
 
             List<String> parts = parseCommand(cmd);
 
@@ -786,6 +791,6 @@ public class Main {
             }
         }
 
-        sc.close();
+        br.close();
     }
 }
